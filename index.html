@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mailwaze</title>
+<meta name="claude:search" content="An unofficial 3D package tracker and delivery truck map for USPS, UPS, FedEx and Amazon. Detailed 3D trucks from all four carriers drive example routes over real Manhattan, Hoboken and Jersey City streets, stopping at real addresses; tap one to follow it or ride along. Add a tracking number, see whose it is, and paste its scan history to watch the package cross a 3D map of the United States. Drivers and letter carriers walk to the door. Has post offices, depots and a guide to each carrier with speeds, postal holidays and what each scan means. Light and dark maps.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12356f">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("mailwaze-theme") === "dark" ? "dark" : "light"; } catch { document.documentElement.dataset.theme = "light"; }</script>
+</head>
+<body>
+<header id="top">
+  <h1><a href="#trucks" aria-label="Mailwaze, all trucks"><svg viewBox="0 0 52 40" aria-hidden="true"><path d="M2 5h40l8 9v21H2z" fill="#fff"/><path d="M2 5l21 17L42 5" fill="none" stroke="#12356f" stroke-width="4"/><path d="M2 27h48v4H2z" fill="#d3242f"/><circle cx="13" cy="35" r="5" fill="#12356f" stroke="#fff" stroke-width="2.4"/><circle cx="39" cy="35" r="5" fill="#12356f" stroke="#fff" stroke-width="2.4"/></svg>mailwaze</a></h1>
+  <nav aria-label="Pages"><a href="#trucks">Trucks</a><a href="#packages">Packages</a><a href="#post-offices">Post offices</a><a href="#guides">Guides</a><a href="#about">About</a></nav>
+  <div id="theme" role="group" aria-label="Map and page colors"><button data-theme="light">Light</button><button data-theme="dark">Dark</button></div>
+  <button id="add">Add a package</button>
+</header>
+<main id="stage">
+  <canvas id="map" tabindex="0" aria-label="3D map of the delivery trucks. Drag to move, scroll to zoom, arrow keys also work."></canvas>
+  <div id="labels"></div>
+  <p id="hint" role="status">Loading the map</p>
+  <div id="tools" role="group" aria-label="Map view">
+    <button id="whole">Whole map</button><button id="tilt" aria-pressed="true">3D</button><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">&minus;</button>
+    <button id="north" aria-label="Face north"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l5 10H7z" fill="#d3242f"/><path d="M12 22L7 12h10z" fill="currentColor" opacity=".45"/></svg></button>
+  </div>
+</main>
+<section id="lead">
+  <div><p id="kind"></p><h2 id="count">Delivery trucks</h2><p id="sub"></p></div>
+  <div id="time"><button id="play" aria-label="Pause"></button><input id="day" type="range" min="18000" max="75600" step="60" aria-label="Time of day"><div id="speed" role="group" aria-label="Speed"><button data-x="1">1×</button><button data-x="10">10×</button><button data-x="60">60×</button></div><button id="now">Now</button></div>
+</section>
+<section id="panel" aria-label="Trucks and packages">
+  <form id="find" class="card"><label for="q">Track a package or find a truck</label><div><input id="q" type="search" placeholder="Number or ZIP code" autocomplete="off" spellcheck="false"><button>Go</button></div><p id="said" role="status" hidden></p></form>
+  <div id="view"></div>
+</section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
