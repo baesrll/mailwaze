@@ -9,7 +9,7 @@ An unofficial 3D map of delivery trucks, and a package tracker for USPS, UPS, Fe
 - **Post offices and depots:** see which trucks leave from each one.
 - **Guides:** delivery speeds, official tools, trucks and postal holidays.
 
-The routes are made up, because the carriers don't share where their trucks are. The clock is real: on delivery days, the trucks run to the time it is now. Packages are kept in your browser. Where live tracking is on, the number of a USPS package is sent to USPS and of a UPS, FedEx or Amazon one to 17TRACK, and nothing else is. Your location is used only on your device and isn't saved.
+The routes and the drivers' names are made up, because the carriers don't share where their trucks are or who drives them. The clock is real: it's the time in New York right now, day or night. Packages are kept in your browser. Where live tracking is on, the number of a USPS package is sent to USPS and of a UPS, FedEx or Amazon one to 17TRACK, and nothing else is. Your location is used only on your device and isn't saved.
 
 ## Live package tracking
 
@@ -61,7 +61,9 @@ Then go to http://localhost:8000. Opening `index.html` straight from disk won't 
 | `js/main.js` | Pages, search and the frame loop |
 | `js/trucks.js` | Every 3D truck, mailbox and driver |
 | `js/city.js` | The street maps and the trucks' day |
+| `js/buildings.js` | The 3D houses, shops, yards and trees |
 | `js/places.js` | Where the New York and Monmouth County maps open, and the names on them |
+| `js/drivers.js` | The drivers' made-up names |
 | `js/stream.js` | The stream view: its tour, card and buttons |
 | `js/news.js` | The stream's info strip and live weather |
 | `js/penny.js`, `js/lines.js`, `voice/` | Penny, everything she can say, and the recordings |

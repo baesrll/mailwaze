@@ -2,7 +2,7 @@
 import { CARRIERS } from './carriers.js';
 const ABOUT = {
   LLV: 'Built from 1987 to 1994, with the steering wheel on the right to reach the mailbox.', NGDV: 'Made by Oshkosh, with a low hood and room to stand up in the back. Many are electric.', VAN: 'An everyday cargo van, for routes heavy with parcels.', BOX: 'Carries mail between the big processing center and neighborhood post offices.',
-  UPSV: 'The driver’s door slides, and a pale roof lights the shelves inside.', FDXV: 'A tall walk-in van, so the courier can stand up inside.', AMZV: 'Built by Rivian. The bigger one goes about 160 miles on a charge.',
+  UPSV: 'The driver’s door slides, and a pale roof lights the shelves inside.', FDXV: 'A tall walk-in van, so the courier can stand up inside.', AMZV: 'Built by Rivian. The bigger one goes about 160 miles on a charge.', AMZP: 'A tall cargo van. Small local companies run most of them for Amazon.', AMZW: 'A walk-in truck with shelves down both sides.', AMZX: 'For the big things, like furniture and TVs, with a lift at the back.', AMZF: 'Somebody’s own car. Amazon Flex drivers deliver from their trunk.', AMZQ: 'Pedal power with an electric push, and no hunt for a parking spot.',
 };
 const FACTS = {
   USPS: ['The Postal Service serves 170.4 million addresses.', 'The Postal Service has 236,347 delivery routes.', 'The Postal Service runs 262,740 vehicles.', 'The Postal Service handles 22.7 million packages on an average day.', 'Informed Delivery emails you photos of today’s letters, free.', 'Going away? USPS Hold Mail keeps your letters at the post office.'],

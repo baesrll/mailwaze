@@ -1,6 +1,7 @@
 # Builds the Monmouth County map: data/monmouth-{routes,streets,ground,buildings}.json
 # roads.json: NJOGIS road centerlines for the county (Tran_road, county 882910). *.parquet: Overture Maps buildings, water and land use for the same area.
-# usage: python monmouth.py <folder with those files> <data folder> routes, then streets, ground and buildings     needs pyarrow and shapely
+# monroe-roads.json: the same centerlines around Monroe Township in Middlesex County (-74.535,40.245 to -74.335,40.395), for the Amazon depot there.
+# usage: python monmouth.py <folder with those files> <data folder> routes, then monroe, streets, ground and buildings     needs pyarrow and shapely
 import json, math, heapq, random, sys, re
 from collections import defaultdict, Counter
 import numpy as np, shapely, shapely.affinity, pyarrow.parquet as pq
@@ -29,7 +30,7 @@ def nice(n):
 
 # roads
 edges, out, zipof, big, small, doors = [], defaultdict(list), {}, [], [], set()
-for r in json.load(open(f'{SRC}/roads.json')):
+for r in [r for f in (['roads'] if PART == 'routes' else ['roads', 'monroe-roads']) for r in json.load(open(f'{SRC}/{f}.json'))]:
     a, c = r['attributes'], r['attributes']['ROADCLASS']
     if a['STATUSTYP'] in ('P', 'U') or c not in ('S1100', 'S1200', 'S1400', 'S1630', 'S1640', None): continue
     for l in r['geometry']['paths']:
@@ -44,7 +45,7 @@ for r in json.load(open(f'{SRC}/roads.json')):
         if c == 'S1400' and a['PRIMENAME']:
             if a['FROMADDR_R'] and a['TOADDR_R']: doors |= {n0, n1}
             for n in (n0, n1): zipof[n] = a['POSTCODE_R'] or a['POSTCODE_L']
-if PART == 'routes':
+if PART in ('routes', 'monroe'):
     def reach(g, a):
         seen = {a}; st = [a]
         while st:
@@ -106,6 +107,12 @@ if PART == 'routes':
         for _ in range(14):
             w = ((P[:, None] - mid[None]) ** 2).sum(2).argmin(1); mid = np.array([P[w == i].mean(0) if (w == i).any() else mid[i] for i in range(len(mid))])
         return [[nodes[j] for j in np.flatnonzero(w == i)] for i in range(len(mid))]
+    if PART == 'monroe': # added to the finished routes, which stay as they are
+        made = json.load(open(f'{OUT}/monmouth-routes.json')); pos = made['offices']; routes += made['routes']; names[:] = made['names']; ix.clear(); ix.update({n: i for i, n in enumerate(names)}); assert pos[-1]['name'] != 'Amazon Monroe'
+        q = xy(-74.42991, 40.26503); pos.append(dict(name='Amazon Monroe', addr='6 Farrington Blvd', zip='08831', city='Monroe Township', x=round(q[0]), y=round(q[1]), t=0, by='Amazon')); start = near(q); used = defaultdict(int); n = 0 # the big warehouse at the end of the road
+        zone = [h for h in home if zipof[h] in ('08831', '07726', '08535', '08510', '08555', '07728', '07763') and math.dist(h, q) < 13000]; print('corners near Monroe', Counter(zipof[h] for h in zone))
+        for part in sorted((s for s in share(zone, 16) if len(s) > 8), key=lambda s: math.dist(np.mean(s, 0), q)): n += route(len(pos) - 1, f'{n + 1:02d}', 'AMZV', start, random.sample(part, 9), part, used, 130)
+        pos[-1]['t'] = n; save('routes', dict(scale=5, names=names, offices=pos, routes=routes)); print('Monroe', n, 'routes', [(r['m'], len(r['s'])) for r in routes[-n:]]); raise SystemExit
     POST = '''Allentown|12 S Main St|08501|-74.58485|40.17769
 Cream Ridge|163 Burlington Path Rd|08514|-74.52809|40.13264
 Millstone Township|221 Millstone Rd|08535|-74.42991|40.22402

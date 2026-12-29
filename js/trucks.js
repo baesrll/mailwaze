@@ -11,6 +11,11 @@ export const KINDS = {
   UPSV: { by: 'UPS', name: 'Package car', short: 'Package car', size: [7.0, 2.3, 3.07], about: 'What UPS calls its brown step van. The driver’s door slides, and a pale roof lights the shelves inside.' },
   FDXV: { by: 'FedEx', name: 'Step van', short: 'Step van', size: [7.1, 2.24, 3.05], about: 'A tall walk-in van, so the courier can stand up and pick the next package off the shelf.' },
   AMZV: { by: 'Amazon', name: 'Electric delivery van', short: 'Electric van', size: [7.05, 2.2, 2.92], about: 'Built by Rivian for Amazon, with a ring of red light on the back. The bigger one goes about 160 miles on a charge.' },
+  AMZP: { by: 'Amazon', name: 'Cargo van', short: 'Cargo van', size: [6.1, 2.1, 2.62], about: 'A tall gas van in Amazon’s slate blue. Small local companies called delivery service partners run most of them.' },
+  AMZW: { by: 'Amazon', name: 'Step van', short: 'Step van', size: [7.6, 2.3, 3.12], about: 'A walk-in truck with shelves down both sides, for the longest lists of stops.' },
+  AMZX: { by: 'Amazon', name: 'Box truck', short: 'Box truck', size: [9.4, 2.5, 3.6], about: 'For the big things: furniture, TVs and treadmills. It has a lift at the back and usually two people aboard.' },
+  AMZF: { by: 'Amazon', name: 'Amazon Flex car', short: 'Flex car', size: [4.6, 1.85, 1.68], about: 'Somebody’s own car. Amazon Flex drivers pick a block of hours in an app and deliver from their trunk.' },
+  AMZQ: { by: 'Amazon', name: 'Electric cargo bike', short: 'Cargo bike', size: [3.3, 1.25, 2.1], about: 'Pedal-powered with an electric push. It skips the hunt for a parking spot in the busiest streets.' },
   UPSS: { by: 'UPS', name: 'Tractor-trailer', short: 'Long haul', size: [20.6, 2.6, 4.1], about: '' }, FDXS: { by: 'FedEx', name: 'Tractor-trailer', short: 'Long haul', size: [20.6, 2.6, 4.1], about: '' }, AMZS: { by: 'Amazon', name: 'Tractor-trailer', short: 'Long haul', size: [20.6, 2.6, 4.1], about: '' },
 };
 const WHITE = '#fbfbf8', BLUE = '#1d4c9c', RED = '#d3242f', DARK = '#23262c', GLASS = '#1c2b3a', GREY = '#8d949e', RIM = '#c9ced5', SEAM = '#c9ccd0', BROWN = '#5c3820', GOLD = '#ffb71b', PURPLE = '#4d148c', ORANGE = '#ff6200', SLATE = '#4c5d6b', SKY = '#1a9bf0', PIANO = '#0b0f13';
@@ -133,6 +138,42 @@ const MAKE = {
     for (const v of [-.8, -.18, 0, .18, .8]) b.box(2.0, 2.12, 2.76, 2.8, v - .035, v + .035, '#ff9a2e', 1); b.both(3.0, 3.16, .66, .73, z + .01, z + .03, '#ff8a1e', .7); b.both(.62, .76, .72, .78, z + .01, z + .03, '#ff8a1e', .7);
     b.box(-3.64, -3.46, .44, .74, -1.04, 1.04, CLAD); b.both(-3.53, -3.48, 1.0, 2.5, .8, .87, '#e02626', 1); b.box(-3.53, -3.48, 2.5, 2.57, -.87, .87, '#e02626', 1); b.box(-3.525, -3.48, .9, 2.44, -.74, .74, '#40505d'); b.box(-3.535, -3.49, 1.62, 2.28, -.6, .6, GLASS);
     b.both(1.98, 2.16, 1.5, 1.98, 1.2, 1.42, PIANO); b.both(2.05, 2.12, 1.5, 1.56, 1.02, 1.22, PIANO); return b.done();
+  },
+  AMZP() { // a high-roofed cargo van with a snub nose, in the same slate as the electric one
+    const b = builder(), z = 1.04, CLAD = '#262c33';
+    b.side([[-3.02, .5], [-3.04, 2.5], [-2.94, 2.6], [1.1, 2.62], [1.42, 2.5], [2.12, 1.52], [2.72, 1.3], [2.98, 1.02], [3.02, .48]], z, SLATE, .1, 3); b.box(-2.9, 2.85, .3, .54, -.92, .92, DARK); b.pane([2.2, 1.52], [1.52, 2.46], .94, .84); b.panel([[-3.0, .56], [2.94, .56], [2.94, .74], [-3.0, .74]], z + .004, CLAD);
+    b.panel([[.78, 1.42], [.78, 2.2], [1.4, 2.2], [1.94, 1.42]], z, GLASS); for (const x of [.66, -.8]) b.panel([[x, .62], [x, 2.4], [x + .022, 2.4], [x + .022, .62]], z, '#36434e'); b.panel([[-2.9, 1.98], [-.8, 1.98], [-.8, 2.0], [-2.9, 2.0]], z, '#36434e');
+    b.word('smile', -2.62, -1.02, 1.02, 1.92, z + .024); b.word('prime', -.68, .5, 1.12, 1.62, z + .024); for (const x of [-1.72, 2.02]) { b.arch(x, .48, z + .012); b.wheel(x, .37, z + .02, .25); }
+    b.box(2.92, 3.08, .42, .72, -1, 1, CLAD); b.box(-3.12, -2.98, .42, .64, -1, 1, CLAD); b.box(2.88, 3.02, .8, 1.06, -.56, .56, '#14181c'); b.both(2.72, 2.985, 1.0, 1.24, .68, .95, '#eef6ff', 1); b.both(-3.06, -3.0, 1.0, 1.7, .88, 1.0, '#c81e1e', 1);
+    b.box(-3.055, -3.02, .66, 2.44, -.012, .012, '#36434e'); b.box(-3.06, -3.02, 1.62, 2.2, -.74, .74, GLASS); b.both(1.8, 1.9, 1.46, 1.95, 1.08, 1.32, DARK); return b.done();
+  },
+  AMZW() { // a long walk-in truck with a flat nose
+    const b = builder(), z = 1.14;
+    b.side([[-3.8, .64], [-3.8, 3.04], [-3.72, 3.12], [2.5, 3.12], [2.7, 3.04], [3.06, 1.94], [3.54, 1.78], [3.74, 1.54], [3.76, .62]], z, SLATE, .08); b.box(-3.65, 3.55, .42, .7, -.88, .88, DARK); b.box(-3.6, 2.3, 3.1, 3.16, -1, 1, '#dfe5e9');
+    b.pane([3.1, 1.96], [2.74, 2.96], 1.02, .98); b.box(2.98, 3.15, 1.86, 1.94, -1.02, 1.02, DARK); b.panel([[1.5, .95], [1.5, 2.82], [2.4, 2.82], [2.4, .95]], z, '#0d1216'); b.panel([[2.46, 1.9], [2.46, 2.7], [2.62, 2.7], [2.88, 1.9]], z, GLASS); b.panel([[-3.7, .86], [1.4, .86], [1.4, .96], [-3.7, .96]], z, SKY);
+    b.word('smile', -3.3, -1.0, 1.24, 2.62, z + .025); b.word('prime', -.8, 1.1, 1.6, 2.36, z + .025); for (const x of [-2.3, 2.86]) { b.arch(x, .56, z + .025); b.wheel(x, .43, z + .03, x < 0 ? .42 : .27); }
+    b.box(3.68, 3.88, .46, .78, -1.12, 1.12, DARK); b.box(-3.95, -3.77, .44, .7, -1.12, 1.12, DARK); b.box(3.7, 3.79, .96, 1.46, -.52, .52, PIANO); b.nose('plate', 3.80, 1.08, 1.34, .34); b.both(3.68, 3.795, 1.04, 1.32, .64, .95, '#fff6d8', 1); b.both(-3.84, -3.79, .98, 1.5, .9, 1.02, '#c81e1e', 1);
+    b.box(-3.835, -3.79, .8, 2.88, -.82, .82, '#40505d'); for (const y of [1.3, 1.8, 2.3]) b.box(-3.845, -3.8, y, y + .025, -.82, .82, '#2c3944'); b.both(2.72, 2.82, 1.84, 2.42, 1.2, 1.4, DARK); for (const v of [-.7, 0, .7]) b.box(2.5, 2.6, 3.1, 3.17, v - .07, v + .07, '#ff9a2e', 1); return b.done();
+  },
+  AMZX() { // the box truck for heavy and bulky things, with its lift folded at the back
+    const b = builder(), z = 1.12, CAB = '#eef1f3';
+    b.side([[2.35, .62], [2.35, 2.66], [2.5, 2.74], [3.3, 2.72], [3.52, 2.58], [3.86, 1.72], [4.5, 1.56], [4.62, 1.36], [4.64, .6]], z, CAB, .08); b.box(-4.6, 4.5, .62, .86, -.55, .55, DARK); b.box(-4.68, 2.2, 1.02, 3.6, -1.25, 1.25, SLATE); b.box(-4.7, 2.22, 1.0, 1.1, -1.262, 1.262, GREY); b.box(-4.7, 2.22, 3.52, 3.61, -1.262, 1.262, GREY);
+    b.box(-4.72, -4.66, 1.1, 3.5, -1.1, 1.1, '#40505d'); for (const y of [1.7, 2.3, 2.9]) b.box(-4.73, -4.67, y, y + .03, -1.1, 1.1, '#2c3944'); b.box(-4.9, -4.74, .55, 1.95, -1.05, 1.05, GREY); b.word('smile', -4.2, -1.8, 1.35, 3.2, 1.268); b.word('prime', -1.4, 1.5, 1.7, 2.95, 1.268);
+    b.pane([3.93, 1.76], [3.62, 2.56], 1.0, .94); b.panel([[2.66, 1.66], [2.66, 2.5], [3.36, 2.5], [3.68, 1.66]], z, GLASS); for (const x of [-2.9, 3.62]) { b.arch(x, .6, z + .02); b.wheel(x, .48, z + .04, x < 0 ? .5 : .28); }
+    b.box(4.55, 4.76, .5, .82, -1.12, 1.12, GREY); b.box(4.6, 4.665, .9, 1.4, -.62, .62, '#33383f'); b.both(4.58, 4.68, 1.0, 1.24, .74, 1.02, '#fff6d8', 1); b.both(-4.75, -4.68, 2.9, 3.1, .85, 1.15, '#c81e1e', 1); b.both(3.55, 3.65, 1.7, 2.35, 1.2, 1.42, DARK); return b.done();
+  },
+  AMZF() { // a plain hatchback, with parcels showing in the back window
+    const b = builder(), z = .92, PAINT = '#b9483f';
+    b.side([[-2.26, .4], [-2.3, .98], [-2.12, 1.16], [2.0, .98], [2.24, .8], [2.28, .4]], z, PAINT, .12, 4); b.side([[-2.16, 1.0], [-1.9, 1.58], [-1.7, 1.66], [.28, 1.66], [.52, 1.6], [1.22, .98]], z - .12, PAINT, .12, 4); b.box(-2.1, 2.1, .24, .44, -.8, .8, DARK);
+    b.pane([1.27, 1.02], [.58, 1.58], .74, .64); b.pane([-2.2, 1.06], [-1.95, 1.56], .7, .62); b.panel([[-1.66, 1.1], [-1.52, 1.54], [-.62, 1.54], [-.62, 1.1]], z - .115, GLASS); b.panel([[-.54, 1.1], [-.54, 1.54], [.38, 1.54], [.94, 1.1]], z - .115, GLASS); b.panel([[-.6, .5], [-.6, 1.06], [-.58, 1.06], [-.58, .5]], z, '#8a332c');
+    b.box(-1.95, -1.4, 1.02, 1.42, -.5, .02, '#c99455'); b.box(-1.95, -1.45, 1.02, 1.3, .1, .52, '#c99455'); for (const x of [-1.4, 1.42]) { b.arch(x, .42, z + .012); b.wheel(x, .33, z + .02, .22); }
+    b.box(2.2, 2.32, .4, .62, -.84, .84, DARK); b.box(-2.34, -2.22, .4, .6, -.84, .84, DARK); b.both(2.1, 2.27, .72, .88, .5, .82, '#eef6ff', 1); b.both(-2.32, -2.2, .82, 1.0, .55, .84, '#c81e1e', 1); b.both(.7, .82, 1.06, 1.22, .92, 1.1, PAINT); return b.done();
+  },
+  AMZQ() { // a small four-wheeled bike with a roof, a rider and a box
+    const b = builder(), hw = .58; b.box(-1.6, .35, .5, 2.0, -hw, hw, SLATE); b.box(-1.62, .37, 1.98, 2.06, -hw - .02, hw + .02, '#36434e'); b.word('smile', -1.45, -.5, .85, 1.65, hw + .012); b.word('prime', -.42, .28, 1.12, 1.44, hw + .012); b.box(-1.63, -1.6, .6, 1.9, -.5, .5, '#40505d');
+    b.box(-1.5, 1.5, .34, .48, -.3, .3, DARK); b.side([[1.0, .42], [1.0, .82], [1.42, .82], [1.62, .6], [1.64, .4]], .42, SLATE, .06); b.pane([1.4, .84], [1.12, 2.0], .44, .42, '#6f8797'); b.box(.35, 1.2, 2.0, 2.07, -.48, .48, SLATE); b.both(1.08, 1.13, .8, 2.0, .42, .46, DARK);
+    b.box(.5, .78, .48, .86, -.14, .14, DARK); b.box(.52, .76, .88, 1.42, -.2, .2, '#2f86b8'); const h = new THREE.SphereGeometry(.13, 12, 10); h.translate(.68, 1.58, 0); b.raw(h, '#a9714b'); b.box(.53, .82, 1.62, 1.74, -.15, .15, '#e9edf0'); b.both(.72, 1.1, 1.16, 1.24, .16, .24, '#2f86b8'); b.box(1.06, 1.12, 1.1, 1.18, -.28, .28, DARK); b.both(.62, 1.0, .62, .76, .06, .16, '#26303a');
+    for (const x of [-1.15, 1.2]) b.wheel(x, .3, hw + .02, .1, '#4b545c'); b.both(1.58, 1.66, .52, .64, .16, .32, '#eef6ff', 1); b.both(-1.645, -1.6, .58, .7, .38, .52, '#e02626', 1); return b.done();
   },
   DEPOT(color, ink) { // where the other carriers load up
     const b = builder(); b.box(-6, 6, 0, 3.6, -4, 4, '#eeece6'); b.box(-6.15, 6.15, 3.6, 4.3, -4.15, 4.15, color); b.box(-6.06, 6.06, 2.7, 3.0, -4.06, 4.06, color); for (let i = -4; i <= 4; i += 2) { b.both(i - .7, i + .7, 0, 2.1, 4, 4.08, '#8b95a5'); b.both(i - .7, i + .7, 2.1, 2.3, 4, 4.12, ink); } for (const x of [-3.5, 0, 3.5]) b.box(x - .8, x + .8, 4.3, 5, -1.1, 1.1, '#c9ced5'); return b.done();
