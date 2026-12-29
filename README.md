@@ -9,7 +9,19 @@ An unofficial 3D map of delivery trucks, and a package tracker for USPS, UPS, Fe
 - **Post offices and depots:** see which trucks leave from each one.
 - **Guides:** delivery speeds, official tools, trucks and postal holidays.
 
-The routes are made up, because the carriers don't share where their trucks are. The clock is real: on delivery days, the trucks run to the time it is now. Packages are kept in your browser and sent nowhere. Your location is used only on your device and isn't saved.
+The routes are made up, because the carriers don't share where their trucks are. The clock is real: on delivery days, the trucks run to the time it is now. Packages are kept in your browser. Only the number of a USPS package is sent, to USPS, and only where live tracking is on. Your location is used only on your device and isn't saved.
+
+## Live USPS tracking
+
+With a USPS key, USPS packages update by themselves, straight from USPS's [tracking API](https://github.com/USPS/api-examples). Without one, everything else still works and scans are pasted in.
+
+1. Sign in at [developers.usps.com](https://developers.usps.com/) with a USPS business account, add an app, and copy its consumer key and consumer secret. USPS decides which accounts may use tracking.
+2. In Cloudflare, open the `mailwaze` Worker, then Settings, then Variables and Secrets. Add two secrets: `USPS_CLIENT_ID` (the consumer key) and `USPS_CLIENT_SECRET` (the consumer secret).
+3. Open `/api/live` on your site. It should say `{"live":["USPS"]}`.
+
+Never put the key in this repository. The number of a USPS package goes from the browser to `worker/index.js` and on to USPS. The answer is kept for ten minutes, so refreshing doesn't use up the USPS allowance.
+
+Amazon has no public tracking feed, so its packages link to Amazon's own map, which shows the van when it's close. No carrier shares where its trucks are.
 
 ## Going live
 
@@ -31,7 +43,7 @@ Then go to http://localhost:8000. Opening `index.html` straight from disk won't 
 
 ## Put it online
 
-**Cloudflare Workers:** import this repository, leave the build command empty and keep the deploy command `npx wrangler deploy`. `wrangler.jsonc` holds the settings, and every push to `main` updates the site. Any other host that serves plain files works too.
+**Cloudflare Workers:** import this repository, leave the build command empty and keep the deploy command `npx wrangler deploy`. `wrangler.jsonc` holds the settings, and every push to `main` updates the site. Any other host that serves plain files works too, without live USPS tracking.
 
 ## What's in here
 
@@ -43,6 +55,7 @@ Then go to http://localhost:8000. Opening `index.html` straight from disk won't 
 | `js/places.js` | Where the New York and Monmouth County maps open, and the names on them |
 | `js/stream.js` | The stream view: its tour, card and buttons |
 | `js/penny.js`, `js/lines.js`, `voice/` | Penny, everything she can say, and the recordings |
+| `js/live.js`, `worker/index.js` | Live USPS scans: the page's side, and the server's |
 | `js/country.js` | The country map and a package's trip |
 | `js/track.js` | Tracking numbers and pasted scan histories |
 | `js/carriers.js`, `js/guide.js` | Facts about each carrier |

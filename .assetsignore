@@ -4,5 +4,7 @@
 .wrangler
 node_modules
 tools
+worker
 README.md
 wrangler.jsonc
+.dev.vars

@@ -1,7 +1,11 @@
 {
-  // Settings for "npx wrangler deploy" on Cloudflare Workers. Only files are served; there is no server code.
+  // Settings for "npx wrangler deploy" on Cloudflare Workers. The site is plain files; worker/ only answers /api/, for live USPS tracking.
+  // To turn that on, add the secrets USPS_CLIENT_ID and USPS_CLIENT_SECRET (see README.md). Never write them in this file.
   "name": "mailwaze",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "assets": { "directory": "./" }
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }],
+  "observability": { "enabled": true }
 }
