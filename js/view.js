@@ -16,7 +16,7 @@ export function createView(o) { // o: x, z, dist, yaw, pitch, near, far (dist li
     zoom(f) { quick = Math.max(quick, 8); if (view.follow) view.reach = clamp((view.reach || 1) * f, .5, 14); else goal.dist = clamp(goal.dist * f, o.near, o.far); },
     turn(dx, dy) { if (view.follow) return; quick = 14; goal.yaw += dx * .006; goal.pitch = clamp(goal.pitch + dy * .005, .16, 1.5); },
     loose() { if (view.follow) { view.follow = null; view.reach = 1; goal.y = 0; goal.pitch = clamp(goal.pitch, .5, 1.3); goal.dist = Math.max(goal.dist, o.near); view.moved(); } },
-    reach: 1,
+    reach: 1, snap() { const f = view.follow?.(); if (f) Object.assign(goal, f); Object.assign(now, goal); }, // be there at once
   }; return view;
 }
 export function listen(canvas, view, tap) { // view: a function, as the map on show can change
