@@ -1,5 +1,5 @@
 {
-  // Settings for "npx wrangler deploy" on Cloudflare Workers. The site is plain files; worker/ only answers /api/, for live USPS and Amazon tracking.
+  // Settings for "npx wrangler deploy" on Cloudflare Workers. The site is plain files; worker/ only answers /api/, for live package tracking.
   // To turn that on, add the secrets USPS_CLIENT_ID, USPS_CLIENT_SECRET and TRACK17_KEY (see README.md). Never write them in this file.
   "name": "mailwaze",
   "main": "worker/index.js",

@@ -9,7 +9,7 @@ An unofficial 3D map of delivery trucks, and a package tracker for USPS, UPS, Fe
 - **Post offices and depots:** see which trucks leave from each one.
 - **Guides:** delivery speeds, official tools, trucks and postal holidays.
 
-The routes are made up, because the carriers don't share where their trucks are. The clock is real: on delivery days, the trucks run to the time it is now. Packages are kept in your browser. Where live tracking is on, the number of a USPS package is sent to USPS and of an Amazon one to 17TRACK, and nothing else is. Your location is used only on your device and isn't saved.
+The routes are made up, because the carriers don't share where their trucks are. The clock is real: on delivery days, the trucks run to the time it is now. Packages are kept in your browser. Where live tracking is on, the number of a USPS package is sent to USPS and of a UPS, FedEx or Amazon one to 17TRACK, and nothing else is. Your location is used only on your device and isn't saved.
 
 ## Live package tracking
 
@@ -20,10 +20,12 @@ With a key, a carrier's packages update by themselves. Without one, everything e
 1. Make a USPS business account from that page, then add an app under My Apps.
 2. Add its consumer key as `USPS_CLIENT_ID` and its consumer secret as `USPS_CLIENT_SECRET`.
 
-**Amazon**, by way of [17TRACK](https://api.17track.net), because Amazon has no public tracking service. It covers numbers that start with TBA on Amazon Shipping and on orders Amazon delivers for other stores. Many orders from Amazon.com itself show only in the buyer's account, and the page says so and links there.
+**UPS, FedEx and Amazon**, by way of [17TRACK](https://api.17track.net). One key turns on all three.
 
-1. Make a 17TRACK API account and copy its security key. New accounts get 200 free packages, once. Each package uses one, however often it is checked.
+1. Make a 17TRACK API account and copy its security key. New accounts get 200 free packages, once, shared by the three. Each package uses one, however often it is checked.
 2. Add the key as `TRACK17_KEY`.
+
+Amazon has no public tracking service. 17TRACK covers numbers that start with TBA on Amazon Shipping and on orders Amazon delivers for other stores. Many orders from Amazon.com itself show only in the buyer's account, and the page says so and links there.
 
 To check, open `/api/live` on your site. It lists the carriers that are on. The number goes from the browser to `worker/index.js` and on to USPS or 17TRACK, and answers are kept for ten minutes. Lookups are limited per visitor, but anyone who opens the site can use them.
 

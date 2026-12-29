@@ -1,8 +1,8 @@
 // The one piece of server code: asks where a package is, with this site's own keys. Everything else is plain files.
 // USPS packages: USPS's own API, with the Cloudflare secrets USPS_CLIENT_ID and USPS_CLIENT_SECRET.
-// Amazon packages: Amazon has no public API, so 17TRACK's, with the secret TRACK17_KEY. Without a carrier's key its scans are pasted in as before.
+// UPS, FedEx and Amazon packages: 17TRACK's API, with the secret TRACK17_KEY. Amazon has no public one, and one key covers all three. Without a carrier's key its scans are pasted in as before.
 import { check } from '../js/track.js';
-const USPS = 'https://apis.usps.com', T17 = 'https://api.17track.net/track/v2.4/', AMZ = 100308, KEEP = 600; // seconds an answer is reused, so refreshing doesn't use up the USPS allowance
+const USPS = 'https://apis.usps.com', T17 = 'https://api.17track.net/track/v2.4/', CODES = { UPS: 100002, FedEx: 100003, Amazon: 100308 }, KEEP = 600; // seconds an answer is reused, so refreshing doesn't use up the USPS allowance
 const send = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 const no = (why, note) => Object.assign(new Error(note || why), { why }), STATUS = { none: 404, soon: 202, busy: 429 };
 let pass = null; // the USPS token, good for hours
@@ -33,13 +33,14 @@ async function call17(what, body, env) {
   const d = await r.json(), bad = d.data?.errors?.[0]?.code || (d.code || 0); if (bad) throw no([-18010001, -18010002, -18010004, -18010005].includes(bad) ? 'key' : 'down', '17TRACK ' + bad);
   return { got: d.data?.accepted?.[0], code: d.data?.rejected?.[0]?.error?.code || 0 };
 }
-async function amazon(n, env, ip) { // a number is signed up once, which uses one credit, and 17TRACK then follows it to the door
-  const { got, code } = await call17('gettrackinfo', { number: n, carrier: AMZ }, env); if (got) { const out = tidy17(got); if (!out.scans.length) throw no('none'); return out; }
+const by17 = by => ({ on: env => !!env.TRACK17_KEY, get: (n, env, ip) => follow(n, CODES[by], env, ip) });
+async function follow(n, carrier, env, ip) { // a number is signed up once, which uses one credit, and 17TRACK then follows it to the door
+  const { got, code } = await call17('gettrackinfo', { number: n, carrier }, env); if (got) { const out = tidy17(got); if (!out.scans.length) throw no('none'); return out; }
   if (code === -18019909) throw no('none'); if (code !== -18019902) throw no('down', '17TRACK ' + code);
   if (env.LIMIT_NEW && !(await env.LIMIT_NEW.limit({ key: ip })).success) throw no('busy');
-  const made = await call17('register', { number: n, carrier: AMZ }, env); if (made.got || made.code === -18019901) throw no('soon'); throw no(made.code === -18019908 || made.code === -18019907 ? 'used' : [-18019903, -18019910, -18019911, -18010012].includes(made.code) ? 'none' : 'down', '17TRACK ' + made.code);
+  const made = await call17('register', { number: n, carrier }, env); if (made.got || made.code === -18019901) throw no('soon'); throw no(made.code === -18019908 || made.code === -18019907 ? 'used' : [-18019903, -18019910, -18019911, -18010012].includes(made.code) ? 'none' : 'down', '17TRACK ' + made.code);
 }
-const FEEDS = { USPS: { on: env => !!(env.USPS_CLIENT_ID && env.USPS_CLIENT_SECRET), get: usps }, Amazon: { on: env => !!env.TRACK17_KEY, get: amazon } };
+const FEEDS = { USPS: { on: env => !!(env.USPS_CLIENT_ID && env.USPS_CLIENT_SECRET), get: usps }, UPS: by17('UPS'), FedEx: by17('FedEx'), Amazon: by17('Amazon') };
 async function track(req, env, ctx) {
   if (req.method !== 'POST' || req.headers.get('origin') !== new URL(req.url).origin) return send({ why: 'no' }, 403); // for this site's own pages
   const raw = await req.text(); if (raw.length > 200) return send({ why: 'number' }, 400); let n; try { n = check(JSON.parse(raw).n); } catch { n = { bad: 1 }; }
