@@ -36,7 +36,8 @@ No carrier shares where its trucks are, so the trucks on the street map stay exa
 Press **Stream** on the map, or add `?stream` to the address. In OBS, TikTok LIVE Studio and similar, add that address as a browser source, for example 1920 by 1080 or 1080 by 1920. On a tall screen the bottom quarter stays clear for a chat.
 
 - `?stream=monmouth` or `?stream=ny` stays in one place, and `?stream=ups` (or `usps`, `fedex`, `amazon`) with one carrier. They go together: `?stream=monmouth,ups`.
-- Move the mouse or tap for the buttons. Keys: `N` next, `A` automatic, `S` sound, `B` Penny, `M` place, `C` carrier, `V` post office, `J` package trip, `W` whole map, `F` fun fact, `O` Penny's hat, `T` light or dark, `Esc` exit.
+- Move the mouse or tap for the buttons. Keys: `N` next, `A` automatic, `S` sound, `B` Penny, `M` place, `C` carrier, `V` post office, `J` package trip, `W` whole map, `F` fun fact, `I` info strip, `O` Penny's hat, `T` light or dark, `Esc` exit.
+- The strip along the bottom has live weather and alerts from the [National Weather Service](https://www.weather.gov/documentation/services-web-api), the next postal holiday, what's coming up and carrier facts. Stop and mile counts are the simulation's own.
 - Your own packages and location never show in the stream. The package trips are samples.
 
 ## Run it
@@ -62,6 +63,7 @@ Then go to http://localhost:8000. Opening `index.html` straight from disk won't 
 | `js/city.js` | The street maps and the trucks' day |
 | `js/places.js` | Where the New York and Monmouth County maps open, and the names on them |
 | `js/stream.js` | The stream view: its tour, card and buttons |
+| `js/news.js` | The stream's info strip and live weather |
 | `js/penny.js`, `js/lines.js`, `voice/` | Penny, everything she can say, and the recordings |
 | `js/live.js`, `worker/index.js` | Live package scans: the page's side, and the server's |
 | `js/country.js` | The country map and a package's trip |

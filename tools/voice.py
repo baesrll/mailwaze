@@ -10,6 +10,7 @@ CORE = {
  'join-1': 'If you’re just joining us, I’m Penny, and this is Mailwaze.', 'join-2': 'You’re watching Mailwaze. Every truck here has somewhere to be.', 'join-3': 'Thanks for riding along. I like the company.',
  'note-1': 'A quick note. The streets are real, but these routes are made up. The carriers don’t share where their trucks are.', 'note-2': 'Just so you know, these are example routes. No real driver is being followed.',
  'ny': 'Let’s head to New York.', 'monmouth': 'Off to Monmouth County, New Jersey.', 'wide-ny': 'Here’s the whole map, from Hoboken to the East River.', 'wide-monmouth': 'Here’s all of Monmouth County, from Allentown to the ocean.',
+ 'wx-rain': 'It’s a wet one out there. Wipers on.', 'wx-snow': 'Snow in the forecast. Take it slow, everybody.', 'wx-cold': 'It’s freezing out there. Gloves on, everybody.', 'wx-hot': 'It’s a hot one. Leave some water out for your carrier.', 'wx-wind': 'It’s windy today. Hold on to your letters.', 'wx-nice': 'And it’s a lovely day for a delivery.',
  'day': 'A new day! The trucks are heading out again.',
  'next-1': 'Let’s see who else is out there.', 'next-2': 'On to the next one.', 'next-3': 'Who’s up next?', 'next-4': 'Let’s find another truck.',
  'is-LLV': 'It’s the classic mail truck.', 'is-NGDV': 'It’s one of the new mail trucks.', 'is-VAN': 'It’s a mail van, full of parcels.', 'is-BOX': 'It’s a box truck, moving mail between buildings.', 'is-UPSV': 'It’s a brown UPS truck.', 'is-FDXV': 'It’s a FedEx step van.', 'is-AMZV': 'It’s an Amazon electric van.',
