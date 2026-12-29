@@ -1,0 +1,7 @@
+{
+  // Settings for "npx wrangler deploy" on Cloudflare Workers. Only files are served; there is no server code.
+  "name": "mailwaze",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./" }
+}

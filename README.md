@@ -19,6 +19,10 @@ python3 -m http.server 8000
 
 Then go to http://localhost:8000. Opening `index.html` straight from disk won't work, because the page loads its data with `fetch`.
 
+## Put it online
+
+**Cloudflare Workers:** import this repository, leave the build command empty and keep the deploy command `npx wrangler deploy`. `wrangler.jsonc` holds the settings, and every push to `main` updates the site. Any other host that serves plain files works too.
+
 ## What's in here
 
 | Path | What it does |
