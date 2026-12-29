@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mailwaze</title>
-<meta name="claude:search" content="An unofficial 3D package tracker and delivery truck map for USPS, UPS, FedEx and Amazon. Detailed 3D trucks from all four carriers drive example routes over real Manhattan, Hoboken and Jersey City streets, stopping at real addresses; tap one to follow it or ride along. Add a tracking number, see whose it is, and paste its scan history to watch the package cross a 3D map of the United States. Drivers and letter carriers walk to the door. Has post offices, depots and a guide to each carrier with speeds, postal holidays and what each scan means. Light and dark maps.">
+<meta name="claude:search" content="An unofficial 3D package tracker and delivery truck map for USPS, UPS, FedEx and Amazon. Detailed 3D trucks drive example routes over real streets in Manhattan, Hoboken, Jersey City and all of Monmouth County, New Jersey; tap one to follow it or ride along. Search a ZIP code for its post office. Add a tracking number, see whose it is, and paste its scan history to watch the package cross a 3D map of the United States. Has post offices, depots and a guide to each carrier with speeds, postal holidays and what each scan means. Light and dark maps.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#12356f">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -21,6 +21,7 @@
   <canvas id="map" tabindex="0" aria-label="3D map of the delivery trucks. Drag to move, scroll to zoom, arrow keys also work."></canvas>
   <div id="labels"></div>
   <p id="hint" role="status">Loading the map</p>
+  <div id="place" role="group" aria-label="Place"><button data-place="ny">New York</button><button data-place="monmouth">Monmouth County</button></div>
   <div id="tools" role="group" aria-label="Map view">
     <button id="whole">Whole map</button><button id="tilt" aria-pressed="true">3D</button><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">&minus;</button>
     <button id="north" aria-label="Face north"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2l5 10H7z" fill="#d3242f"/><path d="M12 22L7 12h10z" fill="currentColor" opacity=".45"/></svg></button>
